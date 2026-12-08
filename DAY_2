@@ -114,3 +114,52 @@ class Main {
     }
 }
 
+8th Devisible By 3 , NOt divisible BY  And remainder is 2
+
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int a = sc.nextInt();
+
+        if (a % 3 == 0) {
+            System.out.println("Divisible by 3");
+        } 
+        else if (a % 3 == 2) {
+            System.out.println("Remainder is 2");
+        } 
+        else {
+            System.out.println("Not divisible by 3");
+        }
+    }
+}
+
+9th If its say "3" its show the "hi" and if its enter the "5" show the hello if its enter "15" say both "hi hello"
+
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        if (n % 15 == 0) {
+            System.out.println("HiHello");
+        }
+        else if (n % 3 == 0) {
+            System.out.println("Hi");
+        }
+        else if (n % 5 == 0) {
+            System.out.println("Hello");
+        }
+        else {
+            System.out.println("Not divisible");
+        }
+    }
+}
+
