@@ -189,6 +189,41 @@ public class Main {
         }
     }
 }
+ 11th 
+Eb bill Calculator Program 
+
+ 
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter units: ");
+        int units = sc.nextInt();
+
+        int bill = 0;
+
+        if (units <= 100) {
+            bill = units * 10;
+        }
+        else if (units <= 200) {
+            bill = (100 * 10) + (units - 100) * 15;
+        }
+        else if (units <= 250) {
+            bill = (100 * 10) + (100 * 15)
+                    + (units - 200) * 20;
+        }
+        else {
+            bill = (100 * 10) + (100 * 15)
+                    + (50 * 20) + (units - 250) * 25;
+        }
+
+        System.out.println("Electricity Bill = Rs." + bill);
+         sc.close();
+    }
+}
 
 
 
