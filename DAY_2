@@ -5,7 +5,7 @@ public class Main {
 }
 
 
-2-nd Program 
+2 Last Digit Value Find 
 
 
 import java.util.*;
@@ -17,5 +17,20 @@ class Main {
         int a = obj.nextInt(); // 1234
 
         System.out.print(a % 10);
+    }
+}
+
+
+3 Get float input from user and print it 
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        float num = sc.nextFloat();
+
+        System.out.println(num);
     }
 }
