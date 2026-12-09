@@ -141,3 +141,26 @@ class Main {
         }
     }
 }
+
+7 find the Number of Digits using While Loop (Java)
+
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number: ");
+        long num = sc.nextLong();
+
+        int count = 0;
+
+        while (num > 0) {
+            num = num / 10;
+            count++;
+        }
+
+    System.out.printf("Total digits: " + count);
+    }
+}
