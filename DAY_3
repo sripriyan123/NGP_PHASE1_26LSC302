@@ -208,3 +208,34 @@ class Main {
         System.out.println("Reverse = " + rev);
     }
 }
+
+ 10 occurrence if the specific number 
+
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number: ");
+        int n = sc.nextInt();
+
+        System.out.print("Enter digit to find: ");
+        int digit = sc.nextInt();
+
+        int count = 0;
+
+        while (n > 0) {
+            int d = n % 10;
+
+            if (d == digit) {
+                count++;
+            }
+
+            n = n / 10;
+        }
+
+        System.out.println("Occurrence = " + count);
+    }
+}
