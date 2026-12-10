@@ -1,1 +1,43 @@
+1 Identify the prime number 
+
+
+import java.util.Scanner;
+
+public class Prime Count {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter how many numbers: ");
+        int n = sc.nextInt();
+
+        int count = 0;
+
+        for (int i = 1; i <= n; i++) {
+            System.out.print("Enter number " + i + ": ");
+            int num = sc.nextInt();
+
+            boolean isPrime = true;
+
+            if (num <= 1) {
+                isPrime = false;
+            } else {
+                for (int j = 2; j <= num / 2; j++) {
+                    if (num % j == 0) {
+                        isPrime = false;
+                        break;
+                    }
+                }
+            }
+
+            if (isPrime) {
+                count++;
+            }
+        }
+
+        System.out.println("Total prime numbers: " + count);
+
+        sc.close();
+    }
+}
 
