@@ -78,7 +78,7 @@ public class Main {
     }
 }
 
-3  Get the value from user  and check the starting range and ending rage to check the available prime number in thae set of value 
+3  Get the value from user  and check the starting range and ending rage to check the available prime number in that set of value 
 
 
 import java.util.Scanner;
