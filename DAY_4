@@ -78,4 +78,47 @@ public class Main {
     }
 }
 
+3  Get the value from user  and check the starting range and ending rage to check the available prime number in thae set of value 
+
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Starting Range: ");
+        int start = sc.nextInt();
+
+        System.out.print("Enter Ending Range: ");
+        int end = sc.nextInt();
+
+        System.out.println("Prime numbers between " + start + " and " + end + " are:");
+
+        for (int num = start; num <= end; num++) {
+
+            boolean isPrime = true;
+
+            if (num <= 1) {
+                isPrime = false;
+            } 
+            else {
+                for (int i = 2; i <= num / 2; i++) {
+
+                    if (num % i == 0) {
+                        isPrime = false;
+                        break;
+                    }
+                }
+            }
+
+            if (isPrime) {
+                System.out.print(num + " ");
+            }
+        }
+
+        sc.close();
+    }
+}
 
