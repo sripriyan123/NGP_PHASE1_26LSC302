@@ -1,1 +1,44 @@
+1 cross start pattern printing in Java
 
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner obj = new Scanner(System.in);
+        int n = obj.nextInt();
+
+        for (int row = 0; row < n; row++) {
+
+            for (int col = 0; col < n; col++) {
+
+                if (row == col || row + col == n - 1) {
+                    System.out.print("* ");
+                } else {
+                    System.out.print("  ");
+                }
+            }
+
+            System.out.println();
+        }
+    }
+}
+
+Output : input 9
+
+
+*               * 
+  *           *   
+    *       *     
+      *   *       
+        *         
+      *   *       
+    *       *     
+  *           *   
+*               * 
+
+
+
+
+2 
