@@ -75,3 +75,32 @@ Out Put :   input 4
 1 0 1 0 
 
 
+
+3 Implement Java program for array input and output
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner obj = new Scanner(System.in);
+        int n = obj.nextInt();//5
+        int arr[]=new int[n];
+        for(int i=0; i<n;i++)
+        arr[i]=obj.nextInt();
+        for(int i=0;i<n;i++)
+        System.out.print(arr[i]+" ");
+        
+    }
+}
+
+
+
+
+OutPut:   
+input- 5
+10 20 30 40 50
+
+output
+10 20 30 40 50 
+
