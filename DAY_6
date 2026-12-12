@@ -1,1 +1,38 @@
+Implement missing number finder
+
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter n: ");
+        int n = sc.nextInt();
+
+        int sum = 0;
+
+        System.out.println("Enter " + (n - 1) + " numbers:");
+
+        for (int i = 1; i < n; i++) {
+            int num = sc.nextInt();
+            sum = sum + num;
+        }
+
+        int total = n * (n + 1) / 2;
+
+        int missing = total - sum;
+
+        System.out.println("Missing number: " + missing);
+    }
+}
+
+Output:
+
+Enter n: 2
+Enter 1 numbers:
+15
+Missing number: -12
+
+
 
