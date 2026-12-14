@@ -119,3 +119,32 @@ public class Main {
 Output :
 Enter a sentence: Coimbatore
 Total number of words: 1
+
+
+5  Implement vowel counting in user input
+
+public class Main {
+    public static void main(String[] args) {
+
+        int count = 0;
+
+        System.out.print("Enter a word: ");
+
+        try {
+            while (true) {
+                char ch = (char) System.in.read();
+
+                if (ch == '\n' || ch == '\r')
+                    break;
+
+                if (ch=='a' || ch=='e' || ch=='i' || ch=='o' || ch=='u' ||
+                    ch=='A' || ch=='E' || ch=='I' || ch=='O' || ch=='U') {
+                    System.out.print(ch + " ");
+                    count++;
+                }
+            }
+        } catch (Exception e) {}
+
+        System.out.println("\nTotal vowels: " + count);
+    }
+}
