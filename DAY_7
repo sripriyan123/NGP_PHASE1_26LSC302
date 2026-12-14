@@ -178,3 +178,8 @@ class Main {
         sc.close();
     }
 }
+
+Output :
+
+Enter the Charcter : NGP
+Output : 2 (ngp)
