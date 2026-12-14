@@ -1,4 +1,4 @@
-Get the string input from the user  print it
+ 1 Get the string input from the user  print it
 
 import java.util.Scanner;
 
