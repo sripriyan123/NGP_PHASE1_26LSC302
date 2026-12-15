@@ -37,3 +37,8 @@ class Main {
     }
 }
 
+Output : 
+Low: 0 High: 5 Mid: 2
+Low: 3 High: 5 Mid: 4
+Element found at index: 4
+
