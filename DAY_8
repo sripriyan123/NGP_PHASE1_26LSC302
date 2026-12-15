@@ -1,5 +1,5 @@
 
-import java.util.Scanner;
+1 import java.util.Scanner;
 
 class Main {
     public static void main(String[] args) {
@@ -41,4 +41,57 @@ Output :
 Low: 0 High: 5 Mid: 2
 Low: 3 High: 5 Mid: 4
 Element found at index: 4
+
+2 Implement array input and display feature
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner obj = new Scanner(System.in);
+
+        int n = 5;
+        int arr[] = new int[n];
+
+        System.out.println("Enter array elements:");
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = obj.nextInt();
+        }
+
+        for (int i = 0; i < n - 1; i++) {
+
+            for (int j = 0; j < n - i - 1; j++) {
+
+                if (arr[j] > arr[j + 1]) {
+
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+
+                }
+            }
+        }
+
+        System.out.println("Sorted Array:");
+
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i] + " ");
+        }
+
+        obj.close();
+    }
+}
+
+Output:
+Enter array elements:
+14
+15
+15
+5
+154
+Sorted Array:
+5 14 15 15 154 
 
