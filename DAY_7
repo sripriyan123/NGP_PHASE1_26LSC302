@@ -248,3 +248,20 @@ public class Main {
     }
 }
 
+
+9 Delete  at specific index
+
+
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    String s = sc.nextLine();
+	    int e = sc.nextInt();
+	    StringBuilder sc1 = new StringBuilder(s);
+	    sc1.deleteCharAt(e);
+	    System.out.print(sc1);
+	    
+	}
+}
