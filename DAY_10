@@ -1,1 +1,41 @@
+1 Implement multilevel inheritance example in Java
 
+class Grand {
+    void gen1() {
+        System.out.println("SILVER");
+    }
+}
+
+class Father extends Grand {
+    void gen2() {
+        
+       
+        System.out.println("GOLD " );
+    }
+}
+
+class Son extends Father {
+    void gen3() {
+        System.out.println("DIAMOND");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("---Multilevel inheritance----");
+        System.out.println("Son Properties:");
+        Son s = new Son();
+        s.gen1(); // Inherited from Grand
+        s.gen2(); // Inherited from Father
+        s.gen3(); // Own method of Son
+    }
+
+
+Output : 
+---Multilevel inheritance----
+Son Properties:
+SILVER
+GOLD 
+DIAMOND
+
+}
