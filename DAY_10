@@ -30,7 +30,7 @@ public class Main {
         s.gen3(); // Own method of Son
     }
 
-
+}
 Output : 
 ---Multilevel inheritance----
 Son Properties:
@@ -38,4 +38,38 @@ SILVER
 GOLD 
 DIAMOND
 
+
+2  Implement multilevel inheritance 
+import java.util.*;
+
+class Grand {
+    final void gen1() {
+        System.out.println("GOLD");
+    }
+}
+
+class Father extends Grand {
+    void gen2() {
+        System.out.println("SILVER");
+    }
+}
+
+class Son extends Father {
+    void gen3() {
+        System.out.println("BRONZE");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        System.out.println("Properties of Son");
+
+        Son o1 = new Son();
+
+        o1.gen1();
+        o1.gen2();
+        o1.gen3();
+
+    }
 }
