@@ -73,3 +73,67 @@ class Main {
 
     }
 }
+
+
+3
+
+
+
+class Animal{
+    int age = 5;  // Superclass variable
+
+    Animal() {
+        System.out.println("Super class constructor");
+    }
+}
+
+class Dog extends Animal {
+
+    Dog() {
+        System.out.println("Sub class constructor");
+    }
+
+    void display() {
+        System.out.println("Sub class display method");
+        System.out.println("Super class variable age: " + age);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        d.display();
+    }
+}
+
+
+class Animal{
+    int age = 5;  // Superclass variable
+
+    Animal() {
+        System.out.println("Super class constructor");
+    }
+}
+
+class Dog extends Animal {
+
+    Dog() {
+        System.out.println("Sub class constructor");
+    }
+
+    void display() {
+        System.out.println("Sub class display method");
+        System.out.println("Super class variable age: " + age);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog d = new Dog();
+        d.display();
+    }
+}
+Output :
+Sub class constructor
+Sub class display method
+Super class variable age: 5
