@@ -74,3 +74,32 @@ output :
 20.5
 30.55
 A
+
+3 Different Order of parameters
+
+
+class Main {
+
+    void display(int a, char b) {
+        System.out.println(a + " " + b);
+    }
+
+    void display(char b, int a) {
+        System.out.println(b + " " + a);
+    }
+
+    public static void main(String[] args) {
+
+        int a = 10;
+        char b = 'A';
+
+        Main m = new Main();
+
+        m.display(a, b);
+        m.display(b, a);
+    }
+}
+
+Output :
+10 A
+A 10
