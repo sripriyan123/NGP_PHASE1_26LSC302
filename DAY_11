@@ -103,3 +103,72 @@ class Main {
 Output :
 10 A
 A 10
+
+
+4 > Implement Student class with total marks calculation
+
+import java.util.Scanner;
+class Student {
+    String studentName;
+    int registerNumber;
+    Student(String studentName, int registerNumber) {
+        this.studentName = studentName;
+        this.registerNumber = registerNumber;
+    }
+    int calculateTotal(int m1, int m2) {
+        return m1 + m2;
+    }
+    int calculateTotal(int m1, int m2, int m3) {
+        return m1 + m2 + m3;
+    }
+    int calculateTotal(int m1, int m2, int m3, int m4) {
+        return m1 + m2 + m3 + m4;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Student Name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter Register Number: ");
+        int regNo = sc.nextInt();
+        Student s = new Student(name, regNo);
+        System.out.print("Enter Number of Subjects (2/3/4): ");
+        int n = sc.nextInt();
+        int total = 0;
+        if (n == 2) {
+            System.out.print("Enter 2 Subject Marks: ");
+            int m1 = sc.nextInt();
+            int m2 = sc.nextInt();
+            total = s.calculateTotal(m1, m2);
+        }
+        else if (n == 3) {
+            System.out.print("Enter 3 Subject Marks: ");
+            int m1 = sc.nextInt();
+            int m2 = sc.nextInt();
+            int m3 = sc.nextInt();
+            total = s.calculateTotal(m1, m2, m3);
+        }
+        else if (n == 4) {
+            System.out.print("Enter 4 Subject Marks: ");
+            int m1 = sc.nextInt();
+            int m2 = sc.nextInt();
+            int m3 = sc.nextInt();
+            int m4 = sc.nextInt();
+            total = s.calculateTotal(m1, m2, m3, m4);
+        }
+        else {
+            System.out.println("Invalid Number of Subjects");
+            sc.close();
+            return;
+        }
+        System.out.println("\n--- Student Details ---");
+        System.out.println("Student Name: " + s.studentName);
+        System.out.println("Register Number: " + s.registerNumber);
+        System.out.println("Total Marks: " + total);
+        sc.close();
+    }
+}
+
+Output :
+ Enter Student Name: Sripiryan
+Enter Register Number: 302
+Enter Number of Subjects (2/3/4): 3
