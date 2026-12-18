@@ -234,3 +234,104 @@ Enter PIN: 9655
 Payment Processed Successfully
 Amount: Rs.1000000.0
 
+6  Add shape area calculation classes and main methoda
+
+import java.util.Scanner;
+
+class Shape {
+
+    Shape() {
+        System.out.println("Shape Area Calculation");
+    }
+
+    void calculateArea() {
+        System.out.println("Calculating Area");
+    }
+}
+
+class Circle extends Shape {
+    double radius;
+
+    Circle(double radius) {
+        this.radius = radius;
+    }
+
+    void calculateArea() {
+        System.out.println("Circle Area: " + (3.14 * radius * radius));
+    }
+}
+
+class Rectangle extends Shape {
+    double length, breadth;
+
+    Rectangle(double length, double breadth) {
+        this.length = length;
+        this.breadth = breadth;
+    }
+
+    void calculateArea() {
+        System.out.println("Rectangle Area: " + (length * breadth));
+    }
+}
+
+class Triangle extends Shape {
+    double base, height;
+
+    Triangle(double base, double height) {
+        this.base = base;
+        this.height = height;
+    }
+
+    void calculateArea() {
+        System.out.println("Triangle Area: " + (0.5 * base * height));
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Circle Radius: ");
+        double r = sc.nextDouble();
+
+        System.out.print("Enter Rectangle Length: ");
+        double l = sc.nextDouble();
+
+        System.out.print("Enter Rectangle Breadth: ");
+        double b = sc.nextDouble();
+
+        System.out.print("Enter Triangle Base: ");
+        double base = sc.nextDouble();
+
+        System.out.print("Enter Triangle Height: ");
+        double h = sc.nextDouble();
+
+        Circle c = new Circle(r);
+        Rectangle rect = new Rectangle(l, b);
+        Triangle t = new Triangle(base, h);
+
+        c.calculateArea();
+        rect.calculateArea();
+        t.calculateArea();
+
+        sc.close();
+    }
+}
+
+
+Output :
+
+Enter Circle Radius: 360
+Enter Rectangle Length: 16
+Enter Rectangle Breadth: 9
+Enter Triangle Base: 5
+Enter Triangle Height: 9
+Shape Area Calculation
+Shape Area Calculation
+Shape Area Calculation
+Circle Area: 406944.00000000006
+Rectangle Area: 144.0
+Triangle Area: 22.5
+
+
