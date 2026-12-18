@@ -172,3 +172,65 @@ Output :
  Enter Student Name: Sripiryan
 Enter Register Number: 302
 Enter Number of Subjects (2/3/4): 3
+
+
+5 Add payment processing functionality with GPay
+
+
+import java.util.Scanner;
+
+class Payment {
+
+    int pin = 9655;
+
+    void processPayment(int enteredPin, double amount) {
+
+        if (enteredPin == pin) {
+            System.out.println("Payment Processed Successfully");
+            System.out.println("Amount: Rs." + amount);
+        } 
+        else {
+            System.out.println("Invalid PIN");
+            System.out.println("Payment Failed");
+        }
+    }
+}
+
+class GPay extends Payment {
+
+    void display() {
+        System.out.println("Payment should be processed by Bank");
+        System.out.println("PIN is required");
+    }
+}
+
+class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        GPay g = new GPay();
+
+        g.display();
+
+        System.out.print("Enter Amount: ");
+        double amount = sc.nextDouble();
+
+        System.out.print("Enter PIN: ");
+        int enteredPin = sc.nextInt();
+
+        g.processPayment(enteredPin, amount);
+
+        sc.close();
+    }
+}
+
+
+Output :
+
+Enter Amount: 1000000.00
+Enter PIN: 9655
+Payment Processed Successfully
+Amount: Rs.1000000.0
+
