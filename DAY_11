@@ -32,3 +32,45 @@ Output :
 155  67 78
 222
 300
+
+2 Different Type of Parmeter 
+
+
+class Main {
+    void display(int a) {
+        System.out.println(a);
+    }
+
+    void display(float b) {
+        System.out.println(b);
+    }
+
+    void display(double c) {
+        System.out.println(c);
+    }
+
+    void display(char d) {
+        System.out.println(d);
+    }
+
+    public static void main(String[] args) {
+
+        int a = 10;
+        float b = 20.5f;
+        double c = 30.55;
+        char d = 'A';
+
+        Main m = new Main();
+
+        m.display(a);
+        m.display(b);
+        m.display(c);
+        m.display(d);
+    }
+}
+
+output :
+10
+20.5
+30.55
+A
