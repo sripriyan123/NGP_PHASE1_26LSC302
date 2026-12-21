@@ -1,1 +1,22 @@
+Add Java program to demonstrate ArrayList usage
 
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        ArrayList<Object> obj = new ArrayList<>();
+
+        obj.add(10);
+        obj.add(20);
+        obj.add(3.5);
+        obj.add('a');
+        obj.add("hello");
+
+        System.out.println(obj);
+    }
+}
+
+output:
+
+    [10, 20, 3.5, a, hello]
