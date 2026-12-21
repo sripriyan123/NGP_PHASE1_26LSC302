@@ -322,3 +322,97 @@ Discount: 0%
 Discount Amount: Rs. 0
 
 Final Bill Amount: Rs. 588
+
+
+7  Add Java Stack operations demonstration
+
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        Stack<Integer> st = new Stack<>();
+
+        // 1. push()
+        st.push(10);
+        st.push(20);
+        st.push(30);
+        System.out.println("Push: " + st);
+
+        // 2. pop()
+        System.out.println("Pop: " + st.pop());
+        System.out.println("Stack: " + st);
+
+        // 3. peek()
+        System.out.println("Peek: " + st.peek());
+
+        // 4. empty()
+        System.out.println("Empty: " + st.empty());
+
+        // 5. search()
+        System.out.println("Search 10: " + st.search(10));
+
+        // 6. add()
+        st.add(40);
+        System.out.println("Add: " + st);
+
+        // 7. get()
+        System.out.println("Get index 1: " + st.get(1));
+
+        // 8. set()
+        st.set(1, 100);
+        System.out.println("Set: " + st);
+
+        // 9. contains()
+        System.out.println("Contains 100: " + st.contains(100));
+
+        // 10. remove(index)
+        st.remove(1);
+        System.out.println("Remove index 1: " + st);
+
+        // 11. remove(Object)
+        st.remove(Integer.valueOf(40));
+        System.out.println("Remove 40: " + st);
+
+        // 12. clear()
+        st.clear();
+        System.out.println("Clear: " + st);
+
+        // 13. size()
+        System.out.println("Size: " + st.size());
+
+        // 14. isEmpty()
+        System.out.println("Is Empty: " + st.isEmpty());
+
+        // Add elements again
+        st.push(10);
+        st.push(20);
+        st.push(30);
+
+        // 15. firstElement()
+        System.out.println("First Element: " + st.firstElement());
+    }
+}
+
+
+Output :
+
+
+Push: [10, 20, 30]
+Pop: 30
+Stack: [10, 20]
+Peek: 20
+Empty: false
+Search 10: 2
+Add: [10, 20, 40]
+Get index 1: 20
+Set: [10, 100, 40]
+Contains 100: true
+Remove index 1: [10, 40]
+Remove 40: [10]
+Clear: []
+Size: 0
+Is Empty: true
+First Element: 10
