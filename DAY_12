@@ -133,75 +133,117 @@ true
 4   Add LinkedList operations example in Java
 import java.util.*;
 
-class Main {
-    public static void main(String[] args) {
-
-        LinkedList<Integer> obj = new LinkedList<>();
-
-        obj.add(10);
-        obj.add(20);
-        System.out.println("1. add(): " + obj);
-
-        // 2. addFirst()
-        obj.addFirst(5);
-        System.out.println("2. addFirst(): " + obj);
-
-        // 3. addLast()
-        obj.addLast(30);
-        System.out.println("3. addLast(): " + obj);
-
-        // 4. get()
-        System.out.println("4. get(1): " + obj.get(1));
-
-        // 5. getFirst()
-        System.out.println("5. getFirst(): " + obj.getFirst());
-
-        // 6. getLast()
-        System.out.println("6. getLast(): " + obj.getLast());
-
-        // 7. set()
-        obj.set(1, 100);
-        System.out.println("7. set(): " + obj);
-
-        // 8. remove()
-        obj.remove(2);
-        System.out.println("8. remove(): " + obj);
-
-        // 9. removeFirst()
-        obj.removeFirst();
-        System.out.println("9. removeFirst(): " + obj);
-
-        // 10. removeLast()
-        obj.removeLast();
-        System.out.println("10. removeLast(): " + obj);
-
-        // 11. contains()
-        System.out.println("11. contains(100): " + obj.contains(100));
-
-        // 12. size()
-        System.out.println("12. size(): " + obj.size());
-
-        // 13. clear()
-        obj.clear();
-        System.out.println("13. clear(): " + obj);
-
-        // 14. isEmpty()
-        System.out.println("14. isEmpty(): " + obj.isEmpty());
-    }
+import java.util.*;
+public class Main
+{
+	public static void main(String[] args) {
+	    Scanner sc = new Scanner(System.in);
+	    LinkedList<Integer> obj = new LinkedList<Integer>();
+	    int i,n;
+	    n = sc.nextInt();
+	    for(i=0;i<n;i++)
+	    obj.add(10);
+	    obj.add(20);
+		System.out.println(obj);
+		System.out.println("add first:");
+		obj.addFirst(5);
+		System.out.println(obj);
+		System.out.println("add last:");
+		obj.addLast(30);
+		System.out.println(obj);
+		System.out.print("Get the index 1: ");
+		System.out.println(obj.get(1));
+		System.out.print("Get the first element: ");
+		System.out.println(obj.getFirst());
+		System.out.print("Get the last element: ");
+		System.out.println(obj.getLast());
+		System.out.print("changed: ");
+		System.out.println(obj.set(1, 100));
+		System.out.print("remove 2: ");
+		System.out.println(obj.remove(2));
+		System.out.print("remove first: ");
+		System.out.println(obj.removeFirst());
+		System.out.print("remove last: ");
+		System.out.println(obj.removeLast());
+		System.out.print("obj containing 100: ");
+		System.out.println(obj.contains(100));
+		System.out.print("size: ");
+		System.out.println(obj.size());
+		obj.clear();
+		System.out.println(obj.isEmpty());
+	}
 }
 
 Output :  
-1. add(): [10, 20]
-2. addFirst(): [5, 10, 20]
-3. addLast(): [5, 10, 20, 30]
-4. get(1): 10
-5. getFirst(): 5
-6. getLast(): 30
-7. set(): [5, 100, 20, 30]
-8. remove(): [5, 100, 30]
-9. removeFirst(): [100, 30]
-10. removeLast(): [100]
-11. contains(100): true
-12. size(): 1
-13. clear(): []
-14. isEmpty(): true
+15
+[10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 20]
+add first:
+[5, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 20]
+add last:
+[5, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 20, 30]
+Get the index 1: 10
+Get the first element: 5
+Get the last element: 30
+changed: 10
+remove 2: 10
+remove first: 5
+remove last: 30
+obj containing 100: true
+size: 15
+true
+
+5  Student Marks Enter using Array List 
+
+import java.util.*;
+
+class Student {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        ArrayList<Integer> marks = new ArrayList<>();
+
+        int total = 0;
+
+        System.out.println("Enter 5 subject marks:");
+
+        for(int i = 0; i < 5; i++) {
+            int mark = sc.nextInt();
+
+            marks.add(mark);
+            total = total + mark;
+        }
+
+        double average = total / 5.0;
+
+        System.out.println("Student Marks:");
+
+        for(int mark : marks) {
+            System.out.println(mark);
+        }
+
+        System.out.println("Total Marks: " + total);
+        System.out.println("Average Marks: " + average);
+
+        sc.close();
+    }
+}
+
+OutPut :
+         Enter 5 subject marks:
+Enter 5 subject marks:
+90
+89
+90
+89
+90
+
+Student Marks:
+90
+89
+90
+89
+90
+Total Marks: 448
+Average Marks: 89.6
+
