@@ -20,3 +20,66 @@ public class Main {
 output:
 
     [10, 20, 3.5, a, hello]
+
+
+2 Implement ArrayList operations in index
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        ArrayList<Integer> obj = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the number of elements: ");
+        int n = sc.nextInt();
+
+        // Adding elements
+        System.out.println("Enter the elements:");
+        for(int i = 0; i < n; i++) {
+            obj.add(sc.nextInt());
+        }
+
+        // Display ArrayList
+        System.out.println("Original ArrayList: " + obj);
+
+        // Add element at index 1
+        obj.add(1, 50);
+        System.out.println("After Adding 50: " + obj);
+
+        // Get element
+        System.out.println("Element at index 3: " + obj.get(3));
+
+        // Set element
+        obj.set(1, 100);
+        System.out.println("After Updating index 1: " + obj);
+
+        // Remove element at index 5
+        if(obj.size() > 5) {
+            obj.remove(5);
+            System.out.println("After Removing index 5: " + obj);
+        }
+        else {
+            System.out.println("Index 5 is not available");
+        }
+
+        // Final ArrayList
+        System.out.println("Final ArrayList: " + obj);
+
+        sc.close();
+    }
+}
+
+Output :
+
+Enter the number of elements: 15
+Enter the elements:
+10 20 30 50 40 70 60 40 50 20 4110 51 51 152 
+ 45 415 0512 0515 051 045 040 
+Original ArrayList: [10, 20, 30, 50, 40, 70, 60, 40, 50, 20, 4110, 51, 51, 152, 45]
+After Adding 50: [10, 50, 20, 30, 50, 40, 70, 60, 40, 50, 20, 4110, 51, 51, 152, 45]
+Element at index 3: 30
+After Updating index 1: [10, 100, 20, 30, 50, 40, 70, 60, 40, 50, 20, 4110, 51, 51, 152, 45]
+After Removing index 5: [10, 100, 20, 30, 50, 70, 60, 40, 50, 20, 4110, 51, 51, 152, 45]
+Final ArrayList: [10, 100, 20, 30, 50, 70, 60, 40, 50, 20, 4110, 51, 51, 152, 45]
