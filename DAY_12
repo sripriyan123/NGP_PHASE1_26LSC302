@@ -247,3 +247,78 @@ Student Marks:
 Total Marks: 448
 Average Marks: 89.6
 
+6  Implement shopping bill calculation with discounts
+
+import java.util.*;
+
+class Shopping {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Integer> prices = new ArrayList<>();
+
+        int total = 0;
+
+        System.out.println("Enter 5 product prices:");
+
+        for (int i = 0; i < 5; i++) {
+            prices.add(sc.nextInt());
+            total = total + prices.get(i);
+        }
+
+        int discount = 0;
+
+        if (total < 1000) {
+            discount = 0;
+        }
+        else if (total >= 1000 && total < 3000) {
+            discount = 10;
+        }
+        else if (total >= 3000 && total < 5000) {
+            discount = 15;
+        }
+        else {
+            discount = 20;
+        }
+
+        int discountAmount = (total * discount) / 100;
+
+        int finalBill = total - discountAmount;
+
+        System.out.println("\nProduct Prices:");
+
+        for (int price : prices) {
+            System.out.println(price);
+        }
+
+        System.out.println("\nTotal Amount: Rs. " + total);
+        System.out.println("\nDiscount: " + discount + "%");
+        System.out.println("\nDiscount Amount: Rs. " + discountAmount);
+        System.out.println("\nFinal Bill Amount: Rs. " + finalBill);
+
+        sc.close();
+    }
+}
+
+
+Enter 5 product prices:
+90
+15
+182
+147
+154
+
+Product Prices:
+90
+15
+182
+147
+154
+
+Total Amount: Rs. 588
+
+Discount: 0%
+
+Discount Amount: Rs. 0
+
+Final Bill Amount: Rs. 588
