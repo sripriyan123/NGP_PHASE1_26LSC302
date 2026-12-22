@@ -443,3 +443,45 @@ Returns a view of elements within the specified range. The starting value is inc
 [10, 20, 30, 40]
 [10, 20]
 
+6 import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Queue<Integer> q = new LinkedList<>();
+        q.add(10);
+        q.add(20);
+        q.add(30);
+        System.out.println("add(): " + q);
+        q.offer(40);
+        System.out.println("offer(): " + q);
+        System.out.println("remove(): " + q.remove());
+        System.out.println("After remove: " + q);
+        System.out.println("poll(): " + q.poll());
+        System.out.println("After poll: " + q);
+        System.out.println("element(): " + q.element());
+        System.out.println("peek(): " + q.peek());
+        System.out.println("size(): " + q.size());
+        System.out.println("isEmpty(): " + q.isEmpty());
+        System.out.println("contains(30): " + q.contains(30));
+        q.clear();
+        System.out.println("clear(): " + q);
+
+        System.out.println("After clear isEmpty(): " + q.isEmpty());
+    }
+}
+
+Output :
+add(): [10, 20, 30]
+offer(): [10, 20, 30, 40]
+remove(): 10
+After remove: [20, 30, 40]
+poll(): 20
+After poll: [30, 40]
+element(): 30
+peek(): 30
+size(): 2
+isEmpty(): false
+contains(30): true
+clear(): []
+After clear isEmpty(): true
+
