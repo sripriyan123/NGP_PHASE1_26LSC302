@@ -149,6 +149,61 @@ Out put :
 8. RemoveAll: [10]
 9. RetainAll: [30, 40]
 10. Iterator:
-10
-30
-40
+
+4 Implement TreeSet operations in Main class
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        TreeSet<Integer> ts = new TreeSet<>();
+        ts.add(30);
+        ts.add(10);
+        ts.add(20);
+        ts.add(40);
+        ts.add(50);
+        System.out.println("1. add(): " + ts);
+        ts.remove(10);
+        System.out.println("2. remove(): " + ts);
+        System.out.println("3. contains(): " + ts.contains(20));
+        System.out.println("4. size(): " + ts.size());
+        System.out.println("5. isEmpty(): " + ts.isEmpty());
+        TreeSet<Integer> temp = new TreeSet<>(ts);
+        temp.clear();
+        System.out.println("6. clear(): " + temp);
+        TreeSet<Integer> ts2 = new TreeSet<>();
+        ts2.add(20);
+        ts2.add(30);
+        ts2.add(60);
+        ts.addAll(ts2);
+        System.out.println("7. addAll(): " + ts);
+        TreeSet<Integer> ts3 = new TreeSet<>();
+        ts3.add(20);
+        ts3.add(30);
+         TreeSet<Integer> temp2 = new TreeSet<>(ts);
+        temp2.removeAll(ts3);
+        System.out.println("8. removeAll(): " + temp2);
+        TreeSet<Integer> temp3 = new TreeSet<>(ts);
+        temp3.retainAll(ts3);
+        System.out.println("9. retainAll(): " + temp3);
+        System.out.println("10. iterator():");
+        Iterator<Integer> it = ts.iterator();
+        while(it.hasNext()) {
+            System.out.println(it.next());
+        }
+        System.out.println("11. first(): " + ts.first());
+        System.out.println("12. last(): " + ts.last());
+        System.out.println("13. higher(): " + ts.higher(20));
+        System.out.println("14. lower(): " + ts.lower(20));
+        System.out.println("15. ceiling(): " + ts.ceiling(25));
+        System.out.println("16. floor(): " + ts.floor(25));
+        TreeSet<Integer> temp4 = new TreeSet<>(ts);
+        System.out.println("17. pollFirst(): " + temp4.pollFirst());
+        System.out.println("After pollFirst(): " + temp4);
+        TreeSet<Integer> temp5 = new TreeSet<>(ts);
+        System.out.println("18. pollLast(): " + temp5.pollLast());
+        System.out.println("After pollLast(): " + temp5);
+        System.out.println("19. descendingSet(): " + ts.descendingSet());
+        System.out.println("20. subSet(): " + ts.subSet(20, 50));
+    }
+}
