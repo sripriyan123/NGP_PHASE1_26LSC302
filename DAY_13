@@ -1,1 +1,78 @@
+1 >  Implement HashSet operations example in Main class
 
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        HashSet<Integer> hs = new HashSet<>();
+
+        // 1. add()
+        hs.add(10);
+        hs.add(20);
+        hs.add(30);
+        System.out.println("Add: " + hs);
+
+        // 2. remove()
+        hs.remove(10);
+        System.out.println("Remove: " + hs);
+
+        // 3. contains()
+        System.out.println("Contains: " + hs.contains(20));
+
+        // 4. size()
+        System.out.println("Size: " + hs.size());
+
+        // 5. isEmpty()
+        System.out.println("IsEmpty: " + hs.isEmpty());
+
+        // 6. clear()
+        hs.clear();
+        System.out.println("Clear: " + hs);
+
+        // 7. addAll()
+        hs.add(10);
+        hs.add(20);
+
+        HashSet<Integer> hs2 = new HashSet<>();
+        hs2.add(20);
+        hs2.add(30);
+
+        hs.addAll(hs2);
+        System.out.println("AddAll: " + hs);
+
+        // 8. removeAll()
+        hs.removeAll(hs2);
+        System.out.println("RemoveAll: " + hs);
+
+        // 9. retainAll()
+        hs.addAll(hs2);
+        hs.retainAll(hs2);
+        System.out.println("RetainAll: " + hs);
+
+        // 10. iterator()
+        Iterator<Integer> it = hs.iterator();
+
+        System.out.println("Iterator:");
+        while (it.hasNext()) {
+            System.out.println(it.next());
+        }
+    }
+}
+Output :
+Add: [20, 10, 30]
+Remove: [20, 30]
+Contains: true
+Size: 2
+IsEmpty: false
+Clear: []
+AddAll: [20, 10, 30]
+RemoveAll: [10]
+RetainAll: [20, 30]
+Iterator:
+20
+30
+
+
+               
+ 
