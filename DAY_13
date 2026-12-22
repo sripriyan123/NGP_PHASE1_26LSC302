@@ -75,4 +75,80 @@ Iterator:
 
 
                
- 
+2 >  Implement TreeSet example in Java
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+     TreeSet obj = new TreeSet();
+
+       obj.add(50);
+        obj.add(90);
+         obj.add(70);
+          obj.add(36);
+           obj.add(20);
+           
+           System.out.print(obj);
+    }
+}
+
+Output :
+[20, 36, 50, 70, 90]
+
+3 Add TreeSet and LinkedHashSet examples in Java
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        LinkedHashSet<Integer> lhs = new LinkedHashSet<>();
+        lhs.add(10);
+        lhs.add(20);
+        lhs.add(30);
+        lhs.add(40);
+        System.out.println("1. Add: " + lhs);
+        lhs.remove(20);
+        System.out.println("2. Remove: " + lhs);
+        System.out.println("3. Contains 30: " + lhs.contains(30));
+        System.out.println("4. Size: " + lhs.size());
+        System.out.println("5. Is Empty: " + lhs.isEmpty());
+        LinkedHashSet<Integer> temp = new LinkedHashSet<>(lhs);
+        temp.clear();
+        System.out.println("6. Clear: " + temp);
+        LinkedHashSet<Integer> lhs2 = new LinkedHashSet<>();
+        lhs2.add(30);
+        lhs2.add(40);
+        lhs2.add(50);
+        LinkedHashSet<Integer> set1 = new LinkedHashSet<>(lhs);
+        set1.addAll(lhs2);
+        System.out.println("7. AddAll: " + set1);
+        LinkedHashSet<Integer> set2 = new LinkedHashSet<>(lhs);
+        set2.removeAll(lhs2);
+        System.out.println("8. RemoveAll: " + set2);
+        LinkedHashSet<Integer> set3 = new LinkedHashSet<>(lhs);
+        set3.retainAll(lhs2);
+        System.out.println("9. RetainAll: " + set3);
+        System.out.println("10. Iterator:");
+        Iterator<Integer> it = lhs.iterator();
+        while (it.hasNext()) {
+            System.out.println(it.next());
+        }
+    }
+}
+Out put :
+1. Add: [10, 20, 30, 40]
+2. Remove: [10, 30, 40]
+3. Contains 30: true
+4. Size: 3
+5. Is Empty: false
+6. Clear: []
+7. AddAll: [10, 30, 40, 50]
+8. RemoveAll: [10]
+9. RetainAll: [30, 40]
+10. Iterator:
+10
+30
+40
