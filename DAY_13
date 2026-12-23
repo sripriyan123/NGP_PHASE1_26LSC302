@@ -6,31 +6,17 @@ public class Main {
     public static void main(String[] args) {
 
         HashSet<Integer> hs = new HashSet<>();
-
-        // 1. add()
         hs.add(10);
         hs.add(20);
         hs.add(30);
         System.out.println("Add: " + hs);
-
-        // 2. remove()
         hs.remove(10);
         System.out.println("Remove: " + hs);
-
-        // 3. contains()
         System.out.println("Contains: " + hs.contains(20));
-
-        // 4. size()
         System.out.println("Size: " + hs.size());
-
-        // 5. isEmpty()
         System.out.println("IsEmpty: " + hs.isEmpty());
-
-        // 6. clear()
         hs.clear();
         System.out.println("Clear: " + hs);
-
-        // 7. addAll()
         hs.add(10);
         hs.add(20);
 
@@ -41,16 +27,13 @@ public class Main {
         hs.addAll(hs2);
         System.out.println("AddAll: " + hs);
 
-        // 8. removeAll()
         hs.removeAll(hs2);
         System.out.println("RemoveAll: " + hs);
 
-        // 9. retainAll()
         hs.addAll(hs2);
         hs.retainAll(hs2);
         System.out.println("RetainAll: " + hs);
 
-        // 10. iterator()
         Iterator<Integer> it = hs.iterator();
 
         System.out.println("Iterator:");
