@@ -1,4 +1,4 @@
-1  Sum of elments in array 
+1 recursive sum function and main method
 
 import java.util.Scanner;
 
@@ -45,3 +45,7 @@ Enter array elements:
 40
 50
 Sum = 480
+
+2< MAcimum element in ths given array using Recursion
+
+
