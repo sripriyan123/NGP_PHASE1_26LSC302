@@ -304,3 +304,231 @@ public class Main {
 10 <-> 20 <-> 30 <-> 40 <-> NULL
 After Insertion:
 10 <-> 20 <-> 25 <-> 30 <-> 40 <-> NULL
+
+6 Circular Linked list 
+
+
+class Node {
+    int data;
+    Node prev, next;
+
+    Node(int data) {
+        this.data = data;
+        prev = null;
+        next = null;
+    }
+}
+
+public class Main {
+
+    Node head = null;
+
+    void insertAtPosition(int data, int pos) {
+
+        if (pos < 1) {
+            System.out.println("Invalid Position");
+            return;
+        }
+
+        Node newNode = new Node(data);
+
+        if (pos == 1) {
+
+            if (head == null) {
+                head = newNode;
+                newNode.next = head;
+                newNode.prev = head;
+            } else {
+
+                Node last = head.prev;
+
+                newNode.next = head;
+                newNode.prev = last;
+
+                last.next = newNode;
+                head.prev = newNode;
+
+                head = newNode;
+            }
+            return;
+        }
+
+       
+        if (head == null) {
+            System.out.println("Invalid Position");
+            return;
+        }
+
+        Node temp = head;
+
+        for (int i = 1; i < pos - 1; i++) {
+
+            temp = temp.next;
+
+            if (temp == head) {
+                System.out.println("Invalid Position");
+                return;
+            }
+        }
+
+        newNode.next = temp.next;
+        newNode.prev = temp;
+
+        temp.next.prev = newNode;
+        temp.next = newNode;
+    }
+
+    // Display circular doubly linked list
+    void display() {
+
+        if (head == null) {
+            System.out.println("List is Empty");
+            return;
+        }
+
+        Node temp = head;
+
+        do {
+            System.out.print(temp.data + " <-> ");
+            temp = temp.next;
+        } while (temp != head);
+
+        System.out.println("(HEAD)");
+    }
+
+    public static void main(String[] args) {
+
+        Main list = new Main();
+
+        list.insertAtPosition(10, 1);
+        list.insertAtPosition(20, 2);
+        list.insertAtPosition(30, 3);
+        list.insertAtPosition(40, 4);
+
+        System.out.println("Before Insertion:");
+        list.display();
+
+        list.insertAtPosition(25, 3);
+
+        System.out.println("After Insertion:");
+        list.display();
+    }
+}
+Output :
+Before Insertion:
+10 <-> 20 <-> 30 <-> 40 <-> (HEAD)
+After Insertion:
+10 <-> 20 <-> 25 <-> 30 <-> 40 <-> (HEAD)
+
+
+6 Circular  Singly linked list
+
+
+class Node {
+    int data;
+    Node next;
+
+    Node(int data) {
+        this.data = data;
+        next = null;
+    }
+}
+
+public class Main {
+
+    Node head = null;
+
+    void insertAtPosition(int data, int pos) {
+
+        if (pos < 1) {
+            System.out.println("Invalid Position");
+            return;
+        }
+
+        Node newNode = new Node(data);
+
+
+        if (pos == 1) {
+
+            if (head == null) {
+                head = newNode;
+                newNode.next = head;
+            } else {
+
+                Node last = head;
+
+                while (last.next != head) {
+                    last = last.next;
+                }
+
+                newNode.next = head;
+                last.next = newNode;
+                head = newNode;
+            }
+            return;
+        }
+
+      
+        if (head == null) {
+            System.out.println("Invalid Position");
+            return;
+        }
+
+        Node temp = head;
+
+   
+        for (int i = 1; i < pos - 1; i++) {
+
+            temp = temp.next;
+
+            if (temp == head) {
+                System.out.println("Invalid Position");
+                return;
+            }
+        }
+
+    
+        newNode.next = temp.next;
+        temp.next = newNode;
+    }
+
+    void display() {
+
+        if (head == null) {
+            System.out.println("List is Empty");
+            return;
+        }
+
+        Node temp = head;
+
+        do {
+            System.out.print(temp.data + " -> ");
+            temp = temp.next;
+        } while (temp != head);
+
+        System.out.println("(HEAD)");
+    }
+
+    public static void main(String[] args) {
+
+        Main list = new Main();
+
+        list.insertAtPosition(10, 1);
+        list.insertAtPosition(20, 2);
+        list.insertAtPosition(30, 3);
+        list.insertAtPosition(40, 4);
+
+        System.out.println("Before Insertion:");
+        list.display();
+
+        list.insertAtPosition(25, 3);
+
+        System.out.println("After Insertion:");
+        list.display();
+    }
+}
+Output:
+Before Insertion:
+10 -> 20 -> 30 -> 40 -> (HEAD)
+After Insertion:
+10 -> 20 -> 25 -> 30 -> 40 -> (HEAD)
