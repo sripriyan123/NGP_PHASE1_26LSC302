@@ -30,3 +30,46 @@ After Remove: [A, C, D, E]
 First: A
 Last: E
 Size: 4
+
+2 Doubly Linkedlist 
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        LinkedList<Integer> list = new LinkedList<>();
+
+        list.add(10);
+        list.add(20);
+        list.add(30);
+        list.add(40);
+        list.add(50);
+
+        System.out.println("Doubly LinkedList: " + list);
+
+        list.remove(Integer.valueOf(20));
+        System.out.println("After Remove: " + list);
+        list.addFirst(5);
+        System.out.println("After Add First: " + list);
+        list.addLast(60);
+        System.out.println("After Add Last: " + list);
+        System.out.println("First Element: " + list.getFirst());
+        System.out.println("Last Element: " + list.getLast());
+        System.out.println("Forward: " + list);
+        System.out.print("Backward: ");
+        Iterator<Integer> itr = list.descendingIterator();
+        while (itr.hasNext()) {
+            System.out.print(itr.next() + " ");
+        }
+    }
+}
+Output :
+Doubly LinkedList: [10, 20, 30, 40, 50]
+After Remove: [10, 30, 40, 50]
+After Add First: [5, 10, 30, 40, 50]
+After Add Last: [5, 10, 30, 40, 50, 60]
+First Element: 5
+Last Element: 60
+Forward: [5, 10, 30, 40, 50, 60]
+Backward: 60 50 40 30 10 5 
