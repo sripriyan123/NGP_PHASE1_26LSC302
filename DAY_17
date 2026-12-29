@@ -146,3 +146,67 @@ Output :
 10 20 30 40 50 -1
 10 20 30 40 50 
 
+4 insert at the Starting point
+
+
+import java.util.*;
+
+class Node {
+    int data;
+    Node next;
+
+    Node(int d) {
+        this.data = d;
+        this.next = null;
+    }
+}
+
+class Main {
+    Node head, tail;
+
+    void insert(int d) {
+        Node n = new Node(d);
+
+        if (head == null) {
+            head = n;
+            tail = n;
+        }
+        else {
+            n.next = head;
+            head = n;
+        }
+    }
+
+    void display() {
+        if (head == null) {
+            System.out.println("Empty");
+        }
+        else {
+            Node temp = head;
+
+            while (temp != null) {
+                System.out.print(temp.data + " ");
+                temp = temp.next;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        Main m = new Main();
+
+        int d = sc.nextInt();
+
+        while (d != -1) {
+            m.insert(d);
+            d = sc.nextInt();
+        }
+
+        m.display();
+    }
+}
+Output :
+ 10 20 30 40 50 -1
+ 50 40 30 20 10 
+
