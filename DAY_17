@@ -532,3 +532,142 @@ Before Insertion:
 10 -> 20 -> 30 -> 40 -> (HEAD)
 After Insertion:
 10 -> 20 -> 25 -> 30 -> 40 -> (HEAD)
+
+
+7 Circular Doubly Linked List 
+
+
+class Node {
+    int data;
+    Node prev, next;
+
+    Node(int data) {
+        this.data = data;
+        prev = null;
+        next = null;
+    }
+}
+
+public class Main {
+
+    Node head = null;
+
+    void insertAtPosition(int data, int pos) {
+
+        if (pos < 1) {
+            System.out.println("Invalid Position");
+            return;
+        }
+
+        Node newNode = new Node(data);
+
+        if (pos == 1) {
+
+            if (head == null) {
+
+                head = newNode;
+                newNode.next = head;
+                newNode.prev = head;
+
+            } else {
+
+                Node last = head.prev;
+
+                newNode.next = head;
+                newNode.prev = last;
+
+                last.next = newNode;
+                head.prev = newNode;
+
+                head = newNode;
+            }
+            return;
+        }
+        
+        if (head == null) {
+            System.out.println("Invalid Position");
+            return;
+        }
+
+        Node temp = head;
+
+        for (int i = 1; i < pos - 1; i++) {
+
+            temp = temp.next;
+
+            if (temp == head) {
+                System.out.println("Invalid Position");
+                return;
+            }
+        }
+
+        newNode.next = temp.next;
+        newNode.prev = temp;
+
+        temp.next.prev = newNode;
+        temp.next = newNode;
+    }
+
+    void displayForward() {
+
+        if (head == null) {
+            System.out.println("List is Empty");
+            return;
+        }
+
+        Node temp = head;
+
+        do {
+            System.out.print(temp.data + " <-> ");
+            temp = temp.next;
+        } while (temp != head);
+
+        System.out.println("(HEAD)");
+    }
+
+    // Display backward
+    void displayBackward() {
+
+        if (head == null) {
+            System.out.println("List is Empty");
+            return;
+        }
+
+        Node temp = head.prev;
+
+        do {
+            System.out.print(temp.data + " <-> ");
+            temp = temp.prev;
+        } while (temp != head.prev);
+
+        System.out.println("(TAIL)");
+    }
+
+    public static void main(String[] args) {
+
+        Main list = new Main();
+
+        list.insertAtPosition(10, 1);
+        list.insertAtPosition(20, 2);
+        list.insertAtPosition(30, 3);
+        list.insertAtPosition(40, 4);
+
+        System.out.println("Before Insertion:");
+        list.displayForward();
+
+        list.insertAtPosition(25, 3);
+
+        System.out.println("After Insertion:");
+        list.displayForward();
+
+        System.out.println("Backward Display:");
+        list.displayBackward();
+    }
+}
+Output :
+ Before Insertion:
+10 <-> 20 <-> 30 <-> 40 <-> (HEAD)
+After Insertion:
+10 <-> 20 <-> 25 <-> 30 <-> 40 <-> (HEAD)
+Backward Display:
+40 <-> 30 <-> 25 <-> 20 <-> 10 <-> (TAIL)
