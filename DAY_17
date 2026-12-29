@@ -73,3 +73,76 @@ First Element: 5
 Last Element: 60
 Forward: [5, 10, 30, 40, 50, 60]
 Backward: 60 50 40 30 10 5 
+
+3 circular doubly linked list 
+
+
+import java.util.*;
+
+class Node {
+    int data;
+    Node next, prev;
+
+    Node(int d) {
+        this.data = d;
+        this.next = null;
+        this.prev = null;
+    }
+}
+
+class Main {
+    Node head, tail;
+
+    void insert(int d) {
+        Node n = new Node(d);
+
+        if (head == null) {
+            head = n;
+            tail = n;
+            head.prev = n;
+            head.next = n;
+        }
+        else {
+            tail.next = n;
+            n.prev = tail;
+            n.next = head;
+            head.prev = n;
+            tail = n;
+        }
+    }
+
+    void display() {
+        if (head == null) {
+            System.out.println("Empty");
+        }
+        else {
+            Node temp = head;
+
+            while (temp.next != head) {
+                System.out.print(temp.data + " ");
+                temp = temp.next;
+            }
+
+            System.out.print(temp.data);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        Main m = new Main();
+
+        int d = sc.nextInt();
+
+        while (d != -1) {
+            m.insert(d);
+            d = sc.nextInt();
+        }
+
+        m.display();
+    }
+}
+Output :
+10 20 30 40 50 -1
+10 20 30 40 50 
+
